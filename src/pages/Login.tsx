@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { emailValido, traduzirErroAuth } from '../lib/erros'
 import { supabase, supabaseConfigurado } from '../lib/supabase'
 
 export default function Login() {
@@ -6,30 +7,32 @@ export default function Login() {
   const [senha, setSenha] = useState('')
   const [erro, setErro] = useState<string | null>(null)
   const [enviando, setEnviando] = useState(false)
+  const [aviso, setAviso] = useState<string | null>(null)
 
   async function entrar(e: FormEvent) {
     e.preventDefault()
     setErro(null)
+    setAviso(null)
+    if (!emailValido(email)) return setErro('Digite o e-mail completo (ex.: nome@empresa.com), não o nome.')
     setEnviando(true)
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha })
     setEnviando(false)
-    if (error) setErro(error.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : error.message)
+    if (error) setErro(traduzirErroAuth(error.message))
   }
 
-  const [aviso, setAviso] = useState<string | null>(null)
 
   // Primeiro acesso (conta criada por convite, ainda sem senha) ou senha esquecida:
   // o Supabase manda um link que abre a tela "Defina sua senha".
   async function enviarLink() {
     setErro(null)
     setAviso(null)
-    if (!email.trim()) return setErro('Digite seu e-mail acima e clique de novo.')
+    if (!emailValido(email)) return setErro('Digite seu e-mail completo no campo acima (ex.: nome@empresa.com) e clique de novo.')
     setEnviando(true)
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
       redirectTo: window.location.origin + import.meta.env.BASE_URL,
     })
     setEnviando(false)
-    if (error) return setErro(error.message)
+    if (error) return setErro(traduzirErroAuth(error.message))
     setAviso('Se este e-mail estiver cadastrado, chegará um link para você definir a senha. Veja também o spam.')
   }
 
@@ -47,10 +50,12 @@ export default function Login() {
         </p>
       )}
 
-      <form onSubmit={entrar} className="flex flex-col gap-3">
+      <form onSubmit={entrar} noValidate className="flex flex-col gap-3">
         <input
           type="email"
-          autoComplete="username"
+          name="email"
+          inputMode="email"
+          autoComplete="email"
           placeholder="E-mail"
           value={email}
           onChange={(e) => setEmail(e.target.value)}

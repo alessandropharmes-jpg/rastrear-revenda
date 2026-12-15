@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { traduzirErroAuth } from '../lib/erros'
 import { senhaDefinida, supabase } from '../lib/supabase'
 
 /** Aparece depois de abrir o link de convite (ou de recuperação) do e-mail. */
@@ -16,7 +17,7 @@ export default function DefinirSenha({ aoConcluir }: { aoConcluir: () => void })
     setEnviando(true)
     const { error } = await supabase.auth.updateUser({ password: senha })
     setEnviando(false)
-    if (error) return setErro(error.message)
+    if (error) return setErro(traduzirErroAuth(error.message))
     senhaDefinida()
     aoConcluir()
   }
