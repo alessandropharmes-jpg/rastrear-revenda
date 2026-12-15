@@ -7,8 +7,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 // `npm run dev:celular` liga HTTPS (certificado autoassinado): a câmera do
 // celular só abre em contexto seguro. No PC, localhost já basta.
 export default defineConfig(({ mode }) => ({
-  // Publicado em https://alessandropharmes-jpg.github.io/rastreabilidade/
-  base: mode === 'production' ? '/rastreabilidade/' : '/',
+  // Publicado em https://alessandropharmes-jpg.github.io/rastrear-revenda/
+  base: mode === 'production' ? '/rastrear-revenda/' : '/',
   plugins: [
     react(),
     tailwindcss(),
