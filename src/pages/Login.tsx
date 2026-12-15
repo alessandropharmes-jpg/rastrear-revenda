@@ -16,6 +16,23 @@ export default function Login() {
     if (error) setErro(error.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : error.message)
   }
 
+  const [aviso, setAviso] = useState<string | null>(null)
+
+  // Primeiro acesso (conta criada por convite, ainda sem senha) ou senha esquecida:
+  // o Supabase manda um link que abre a tela "Defina sua senha".
+  async function enviarLink() {
+    setErro(null)
+    setAviso(null)
+    if (!email.trim()) return setErro('Digite seu e-mail acima e clique de novo.')
+    setEnviando(true)
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: window.location.origin + import.meta.env.BASE_URL,
+    })
+    setEnviando(false)
+    if (error) return setErro(error.message)
+    setAviso('Se este e-mail estiver cadastrado, chegará um link para você definir a senha. Veja também o spam.')
+  }
+
   return (
     <main className="mx-auto flex min-h-full max-w-sm flex-col justify-center gap-6 p-6">
       <div className="text-center">
@@ -54,8 +71,12 @@ export default function Login() {
           disabled={enviando}
           className="rounded-lg bg-teal-700 py-3 font-semibold text-white disabled:opacity-60"
         >
-          {enviando ? 'Entrando…' : 'Entrar'}
+          {enviando ? 'Aguarde…' : 'Entrar'}
         </button>
+        <button type="button" onClick={enviarLink} disabled={enviando} className="text-sm text-teal-800 underline">
+          Primeiro acesso / esqueci minha senha
+        </button>
+        {aviso && <p className="rounded-lg bg-teal-50 p-3 text-sm text-teal-900">{aviso}</p>}
       </form>
     </main>
   )
