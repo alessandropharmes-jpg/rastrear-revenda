@@ -25,8 +25,7 @@ for (const f of readdirSync(join(raiz, 'supabase/migrations')).sort()) {
   await db.exec(readFileSync(join(raiz, 'supabase/migrations', f), 'utf8'))
 }
 await db.exec(readFileSync(join(raiz, 'supabase/seed.sql'), 'utf8'))
-// O Supabase dá estes grants por padrão; aqui reproduzimos.
-await db.exec(`grant select, insert, update, delete on all tables in schema public to authenticated;`)
+// Sem grant automático: as permissões vêm só das migrations (como no projeto novo).
 
 // --- usuários ---------------------------------------------------------------
 const ids = {
@@ -89,8 +88,7 @@ await deveFalhar('validade no passado é recusada', () => como('producao', `sele
 await deveFalhar('ninguém insere movimento direto', () =>
   como('admin', `insert into movimentos (unidade_id, tipo, usuario_id, operacao_id)
                  select id, 'venda', '${ids.admin}', gen_random_uuid() from unidades limit 1`))
-const upd = await como('estoque', `update unidades set status='vendido' returning id`)
-confere('ninguém altera pote direto (0 linhas)', upd.length === 0, upd)
+await deveFalhar('ninguém altera pote direto', () => como('estoque', `update unidades set status='vendido'`))
 confere('usuário sem perfil não lê nada', (await como('novato', `select * from unidades`)).length === 0)
 confere('usuário com perfil lê', (await como('loja1', `select * from unidades`)).length === 5)
 

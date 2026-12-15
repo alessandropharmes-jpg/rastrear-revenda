@@ -58,5 +58,5 @@ npm run test:db                # testa migrations e fluxos num Postgres embutido
 ## Subir o banco no Supabase
 
 1. Crie o projeto em supabase.com.
-2. No SQL Editor, rode, nesta ordem, os 3 arquivos de `supabase/migrations` e depois `supabase/seed.sql`.
+2. No SQL Editor, rode, nesta ordem, os 4 arquivos de `supabase/migrations` e depois `supabase/seed.sql`.
 3. Crie os usuários em Authentication > Users e libere cada um com os `update` comentados no fim do `seed.sql`.
