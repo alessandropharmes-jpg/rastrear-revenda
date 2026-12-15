@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import { precisaDefinirSenha } from './lib/supabase'
+import DefinirSenha from './pages/DefinirSenha'
 import { useSessao } from './lib/sessao'
 import Login from './pages/Login'
 import Bipagem from './pages/Bipagem'
@@ -7,8 +10,10 @@ const NOMES_PERFIL = { producao: 'Produção', estoque: 'Estoque', loja: 'Loja',
 
 export default function App() {
   const { carregando, sessao, perfil, locais, sair } = useSessao()
+  const [definirSenha, setDefinirSenha] = useState(precisaDefinirSenha)
 
   if (!sessao) return carregando ? <Carregando /> : <Login />
+  if (definirSenha) return <DefinirSenha aoConcluir={() => setDefinirSenha(false)} />
   if (carregando) return <Carregando />
 
   if (!perfil?.perfil) {
