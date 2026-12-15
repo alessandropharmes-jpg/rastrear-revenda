@@ -24,7 +24,7 @@ export default function DefinirSenha({ aoConcluir }: { aoConcluir: () => void })
   return (
     <main className="mx-auto flex min-h-full max-w-sm flex-col justify-center gap-6 p-6">
       <div className="text-center">
-        <img src="/icone.svg" alt="" className="mx-auto mb-3 h-16 w-16" />
+        <img src={`${import.meta.env.BASE_URL}icone.svg`} alt="" className="mx-auto mb-3 h-16 w-16" />
         <h1 className="text-2xl font-bold text-slate-800">Defina sua senha</h1>
         <p className="text-sm text-slate-500">Você vai usá-la para entrar no app daqui em diante.</p>
       </div>

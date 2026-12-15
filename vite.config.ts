@@ -7,6 +7,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 // `npm run dev:celular` liga HTTPS (certificado autoassinado): a câmera do
 // celular só abre em contexto seguro. No PC, localhost já basta.
 export default defineConfig(({ mode }) => ({
+  // Publicado em https://alessandropharmes-jpg.github.io/rastreabilidade/
+  base: mode === 'production' ? '/rastreabilidade/' : '/',
   plugins: [
     react(),
     tailwindcss(),
@@ -19,7 +21,8 @@ export default defineConfig(({ mode }) => ({
         short_name: 'Rastreio',
         description: 'Trilha física dos produtos de revenda por QR code',
         lang: 'pt-BR',
-        start_url: '/',
+        start_url: './',
+        scope: './',
         display: 'standalone',
         orientation: 'portrait',
         background_color: '#ffffff',

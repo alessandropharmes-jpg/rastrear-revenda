@@ -19,7 +19,7 @@ export default function Login() {
   return (
     <main className="mx-auto flex min-h-full max-w-sm flex-col justify-center gap-6 p-6">
       <div className="text-center">
-        <img src="/icone.svg" alt="" className="mx-auto mb-3 h-16 w-16" />
+        <img src={`${import.meta.env.BASE_URL}icone.svg`} alt="" className="mx-auto mb-3 h-16 w-16" />
         <h1 className="text-2xl font-bold text-slate-800">Rastreio Pharmes</h1>
         <p className="text-sm text-slate-500">Trilha física dos produtos de revenda</p>
       </div>
